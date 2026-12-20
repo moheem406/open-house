@@ -1,10 +1,15 @@
-<%- include('partials/head') %>
+<%- include('./partials/head') %>
 <body>
-    <h1>Welcome to the app</h1>
+    <%- include('./partials/nav') %>
 
-    <a href="/auth/signup">Sign up</a>
+    <main>
+        <% if (user) { %>
+            <h1>Welcome, <%= user.username %>!</h1>
+        <% } else { %>
+            <h1>Welcome to Open House!</h1>
+        <% } %>
 
-    <a href="/auth/signin">Sign in</a>
-
+        <p>Find your next home.</p>
+    </main>
 </body>
 </html>
