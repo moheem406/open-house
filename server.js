@@ -51,6 +51,8 @@ app.delete('/auth/signout', authCtrl.signOut)
 app.get('/dashboard', isSignedIn, authCtrl.showDashboard)
 app.get('/listings', listingsCtrl.index)
 app.get('/listings/new', listingsCtrl.showNewForm)
+app.post('/listings', listingsCtrl.create)
+app.get('/listings/:listingId', listingsCtrl.show)
 
 app.get('/*splat', (req, res) => {
   res.render('error.ejs', {message:'404 Page Not Found'})
