@@ -24,7 +24,7 @@ const create = async (req, res) => {
 }
 
 const show = async (req, res) => {
-    const foundListing = await Listing.findById(req.params.listingId).populate('owner', 'username')
+    const foundListing = await Listing.findById(req.params.listingId).populate('owner', 'username').populate('questions.author', 'username')
     if (!foundListing) {
         return res.render('error.ejs', { message: 'Listing not found.' })
     }
@@ -33,8 +33,7 @@ const show = async (req, res) => {
     if (req.session.user) {
        userHasFavorited = Array.isArray(foundListing.favouriteByUsers) && foundListing.favouriteByUsers.includes(req.session.user._id)
     }
-
-    console.log(foundListing)
+    
     res.render('listings/show.ejs', { 
         listing: foundListing, 
         userHasFavorited: userHasFavorited 
