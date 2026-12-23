@@ -2,6 +2,8 @@
 const bcrypt = require('bcrypt')
 
 const User = require('../models/user')
+const Listing = require('../models/listing')
+const { favorite } = require('./listings')
 
 let home = (req, res) => {
     res.render('home.ejs')
@@ -17,11 +19,11 @@ const signUp = async (req, res) => {
     
     if (userInDatabase) {
         // return res.send('Username already taken')
-        return res.render('error.ejs', {message: 'Username already taken'})
+        return res.render('error.ejs', { message: 'Username already taken'})
     }
     
     if (req.body.password !== req.body.confirmPassword) {
-        return res.render('error.ejs', { message: 'Password and Confirm Password must match' })
+        return res.render('error.ejs', {message: 'Password and Confirm Password must match'})
     }
     
     const hashedPassword = bcrypt.hashSync(req.body.password, 10)
@@ -53,7 +55,7 @@ const signIn = async (req, res) => {
     const validPassword = bcrypt.compareSync(req.body.password, userInDatabase.password)
 
     if (!validPassword) {
-        return res.render('error.ejs', {message:'Login failed. Please try again.'})
+        return res.render('error.ejs', {message: 'Login failed. Please try again.'})
     }
 
     req.session.user = {
@@ -73,8 +75,9 @@ const signOut = (req, res) => {
 }
 
 
-const showDashboard = (req, res) => {
-    res.render('dashboard.ejs')
+const showDashboard = async (req, res) => {
+    const favoriteListings = await Listing.find({ favoritedByUsers: req.session.user._id })
+    res.render('dashboard.ejs', { favoriteListings: favoriteListings })
 }
 
 module.exports = {

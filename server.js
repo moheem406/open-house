@@ -50,12 +50,16 @@ app.post('/auth/signin', authCtrl.signIn)
 app.delete('/auth/signout', authCtrl.signOut)
 app.get('/dashboard', isSignedIn, authCtrl.showDashboard)
 app.get('/listings', listingsCtrl.index)
-app.get('/listings/new', listingsCtrl.showNewForm)
-app.post('/listings', listingsCtrl.create)
+app.get('/listings/new', isSignedIn, listingsCtrl.showNewForm)
+app.post('/listings', isSignedIn, listingsCtrl.create)
 app.get('/listings/:listingId', listingsCtrl.show)
-app.get('/listings/:listingId/edit', listingsCtrl.edit)
-app.put('/listings/:listingId', listingsCtrl.update)
-app.delete('/listings/:listingId', listingsCtrl.deleteListing)
+app.get('/listings/:listingId/edit', isSignedIn, listingsCtrl.edit)
+app.put('/listings/:listingId', isSignedIn, listingsCtrl.update)
+app.delete('/listings/:listingId', isSignedIn, listingsCtrl.deleteListing)
+
+//favourites route
+app.post('/listings/:listingId/favorites', isSignedIn, listingsCtrl.favorite)
+app.delete('/listings/:listingId/favorites', isSignedIn, listingsCtrl.unfavorite)
 
 app.get('/*splat', (req, res) => {
   res.render('error.ejs', {message:'404 Page Not Found'})

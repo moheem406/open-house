@@ -2,16 +2,41 @@
 <body>
     <%- include('../partials/nav') %>
     <main>
-        <div class="actions">
-    <a class="button" href="/listings/<%= listing._id %>/edit">Edit Listing</a>
-    <form action="/listings/<%= listing._id %>?_method=DELETE" method="POST">
-    <button class="delete-button" type="submit">Delete Listing</button>
-</form>
-</div>
-        <h1><%= listing.streetAddress %></h1>
-        <img class="property-image" src="<%= listing.image %>" alt="Property at <%= listing.streetAddress %>">
-        <p><%= listing.city %> · <%= listing.size %> m²</p>
-        <p class="price">BHD <%= listing.price %></p>
+        <h1>Show Page</h1>
+            <!-- <article class="listing-card"> -->
+                    <img src="<%= listing.image %>" alt="Photo of <%= listing.streetAddress %>" class="property-image">
+                    <h2><%= listing.streetAddress %></h2>
+                    <p><%= listing.city %></p>
+                    <p><%= listing.size %></p>
+                    <p class="price"><%= listing.price %> BHD</p>
+                    <p>Listed by: <%= listing.owner.username %></p>
+
+                    <% if (user && listing.owner._id.equals(user._id)) { %>
+                    <div class="actions">
+                        <a href="/listings/<%= listing._id %>/edit" class="button">Edit</a>
+
+                        <form action="/listings/<%= listing._id %>?_method=DELETE" method="POST">
+                            <button type="submit" class="delete-button">Delete</button>
+                        </form>
+                    </div>
+                    <% } %>
+
+                    <p><%= (listing.favoritedByUsers || []).length %> favorites</p>
+
+                    <div class="actions">
+                    <% if (user) { %>
+                        <form action="/listings/<%= listing._id %>/favorites?_method=DELETE" method="POST">
+                            <button type="submit">Remove from Favorites</button>
+                        </form>
+
+                        <form action="/listings/<%= listing._id %>/favorites" method="POST">
+                            <button type="submit">Add to Favorites</button>
+                        </form>
+                    <% } else { %>
+                        <p><a href="/auth/signin">Sign in</a> to favorite this listing.</p>
+                    <% } %>
+                    </div>
+                <!-- </article> -->
     </main>
 </body>
 </html>
